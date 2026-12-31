@@ -92,6 +92,7 @@ func TestCommandRights(t *testing.T) {
 		"go vet":                       Ask,
 		"go test; ls":                  Ask,
 		"go test ./... && curl x":      Ask,
+		"go test ./... && git status":  Ask, // each alone may run, together they are asked about, as the docs say
 		"go test $(curl x)":            Ask,
 		"go test `curl x`":             Ask,
 		"go test\ncurl x":              Ask,

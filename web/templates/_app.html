@@ -15,7 +15,7 @@ greenbar</pre><p>With a server, connect once. The program shows a code, and you 
     {"tool": "run", "match": "go test *", "say": "always"},
     {"tool": "run", "match": "git push *", "say": "never", "note": "The release script does this"}
   ]
-}</pre><p>A line such as <code>go test ./... &amp;&amp; git push</code> is taken apart. It runs without a question only if every command in it may. What the program cannot take apart, such as <code>$(…)</code>, always leads to a question.</p><p>Notes for the model stand in <code>GREENBAR.md</code>. They are sent with every question.</p>
+}</pre><p>A line such as <code>go test ./... &amp;&amp; git push</code> is taken apart. If one of its commands is forbidden, the whole line is. A line with more than one program, or with parts that only the shell fills in, such as <code>$(…)</code>, never runs without a question, also when each command alone would.</p><p>Notes for the model stand in <code>GREENBAR.md</code>. They are sent with every question.</p>
 <h3>For scripts</h3><pre>greenbar ask --json --mode plan "Which packages have no tests?"</pre><p>Edits and commands are refused unless you add <code>--edits</code> or <code>--commands</code>. The program ends with 0 when there is an answer, 1 when something went wrong, 2 for a wrong call and 130 when it was stopped.</p>
 <h2>Interface for your own programs</h2><p>A key sees what the whole team can see. Private talks never appear here, not even those of the person who made the key.</p><pre>curl {{.Base}}/api/v1/talks \
   -H "Authorization: Bearer $API_KEY"</pre><p>Write the draft of a command. It reaches the terminals after a manager has approved it.</p><pre>curl -X POST {{.Base}}/api/v1/recipes \

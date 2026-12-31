@@ -26,7 +26,7 @@
 | The team server | yes | yes | never |
 | The model, files and command output | never | never | never |
 
-A line such as `go test ./... && git push` is taken apart first and runs without a question only if every command in it may. What cannot be taken apart, such as `$(...)`, always leads to a question.
+A line such as `go test ./... && git push` is taken apart first. If one of its commands is forbidden, the whole line is. A line with more than one program, or with parts that only the shell fills in, such as `$(...)`, never runs without a question, also when each command alone would.
 
 ## Screenshots
 
